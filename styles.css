@@ -1,0 +1,4760 @@
+/* ==========================================================================
+   AMY MAKEOVERS & ACADEMY — COCOA DUST & OAT SILK THEME
+   ========================================================================== */
+
+:root {
+  /* Core Luxury Black & Gold Palette */
+  --cocoa-dust: #101014;
+  --oat-silk: #f7f4ed;
+
+  --bg-obsidian: #070709;
+  --bg-velvet: #101014;
+  --bg-elevated: #17171d;
+  --bg-glass: rgba(18, 18, 24, 0.72);
+
+  /* Gold Accents */
+  --gold-primary: #d4af37;
+  --gold-light: #f3e5ab;
+  --gold-deep: #997a1d;
+  --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8220 100%);
+  --gold-border: rgba(212, 175, 55, 0.28);
+  --gold-border-strong: rgba(212, 175, 55, 0.6);
+
+  /* Typography Colors */
+  --text-ivory: #f7f4ed;
+  --text-muted: #b5afa3;
+  --text-dark: #09090b;
+
+  /* Fonts */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-luxury: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.18);
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  background-image:
+    linear-gradient(180deg, rgba(7, 7, 9, 0.58) 0%, rgba(7, 7, 9, 0.72) 50%, rgba(7, 7, 9, 0.8) 100%),
+    url("assets/scroll-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1240px, 90%);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & SECTION HEADERS
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-ivory);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow--light {
+  color: var(--gold-light);
+}
+
+.eyebrow--pill {
+  padding: 0.45rem 1.1rem;
+  border: 1px solid var(--gold-border-strong);
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.section {
+  padding: 6.5rem 0;
+  position: relative;
+}
+
+.section--warm {
+  background: linear-gradient(180deg, var(--bg-velvet) 0%, var(--bg-obsidian) 100%);
+  border-top: 1px solid var(--gold-border);
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.section--cocoa,
+.section-dark {
+  background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.1), transparent 50%),
+              #050507;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3.75rem;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.12;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, #ffffff 0%, #e7dcc2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   BUTTONS (METALLIC GOLD & DARK GLASS)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.btn--maroon {
+  background: var(--gold-gradient);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn--maroon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.35);
+  filter: brightness(1.06);
+}
+
+.btn--glass,
+.btn--glass-dark {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gold-light);
+  border: 1px solid var(--gold-border-strong);
+  backdrop-filter: blur(12px);
+}
+
+.btn--glass:hover,
+.btn--glass-dark:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   1. STICKY GLASS NAVIGATION BAR
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 1rem 0;
+  background: rgba(7, 7, 9, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--gold-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+  color: #f472b6;
+}
+
+.brand-logo--footer {
+  height: 54px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar__links a {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  position: relative;
+}
+
+.navbar__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 1px;
+  background: var(--gold-gradient);
+  transition: width 0.3s ease;
+}
+
+.navbar__links a:hover {
+  color: var(--gold-light);
+}
+
+.navbar__links a:hover::after {
+  width: 100%;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar__cta {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.75rem;
+}
+
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.navbar__toggle span {
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold-light);
+}
+
+/* ==========================================================================
+   2. HERO SECTION
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 8rem 1.5rem 5rem;
+  overflow: hidden;
+}
+
+.hero__video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.6s ease-in-out, transform 7s ease-out;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(7, 7, 9, 0.45) 0%, rgba(7, 7, 9, 0.92) 85%);
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+}
+
+.hero__title {
+  font-size: clamp(3rem, 6.5vw, 5.4rem);
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 10%, #f3e5ab 55%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--text-muted);
+  max-width: 620px;
+  margin: 0 auto 2.5rem;
+  font-weight: 300;
+}
+
+.hero__cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   MEDIA PLACEHOLDERS (DARK LUXURY)
+   ========================================================================== */
+
+.media-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, #141419 0%, #0b0b0e 100%);
+  color: var(--text-muted);
+}
+
+.media-placeholder__tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold-primary);
+  margin-bottom: 0.35rem;
+}
+
+.media-placeholder__hint {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   3. PORTFOLIO / BENTO GALLERY
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.filter-pill {
+  padding: 0.6rem 1.35rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--gold-border);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-pill:hover,
+.filter-pill.is-active {
+  background: var(--gold-gradient);
+  color: var(--text-dark);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.gallery-bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+}
+
+.work-card {
+  grid-column: span 2;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gold-border);
+  background: var(--bg-velvet);
+  transition: var(--transition);
+}
+
+.work-card--wide {
+  grid-column: span 3;
+}
+
+.work-card__media {
+  aspect-ratio: 4 / 5;
+}
+
+.work-card--wide .work-card__media {
+  aspect-ratio: 16 / 10;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-border-strong);
+  box-shadow: var(--shadow-luxury);
+}
+
+.work-card__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 7, 9, 0.94) 100%);
+}
+
+.work-card__tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.25rem;
+}
+
+.work-card__title {
+  font-size: 1.45rem;
+}
+
+/* ==========================================================================
+   4. FOUNDER STORY
+   ========================================================================== */
+
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.founder-media {
+  position: relative;
+}
+
+.founder-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--gold-border-strong);
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-luxury);
+}
+
+.founder-badge {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.25rem;
+  padding: 1.35rem 1.75rem;
+  border-radius: var(--radius-md);
+  background: var(--gold-gradient);
+  color: var(--text-dark);
+  text-align: center;
+  box-shadow: var(--shadow-luxury);
+}
+
+.founder-badge__num {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.founder-badge__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.founder-copy p {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.founder-signature {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   5. GLASSMORPHIC CARDS & SERVICES
+   ========================================================================== */
+
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-luxury);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  transition: var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-border-strong);
+}
+
+.service-card__icon {
+  font-size: 1.6rem;
+  color: var(--gold-primary);
+  margin-bottom: 1rem;
+}
+
+.service-card__title {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.service-card__desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.service-card__link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.service-card__link:hover {
+  color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   6. REELS & BEHIND THE SCENES
+   ========================================================================== */
+
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .reels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+.reel-card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gold-border);
+  cursor: pointer;
+}
+
+.reel-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+  background: rgba(7, 7, 9, 0.75);
+  color: var(--gold-light);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.reel-card:hover .reel-card__play {
+  background: var(--gold-gradient);
+  color: var(--text-dark);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.reel-card__label {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, transparent, rgba(7, 7, 9, 0.95));
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+/* ==========================================================================
+   7. ACADEMY COURSES
+   ========================================================================== */
+
+.academy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.75rem;
+}
+
+.course-card {
+  padding: 2.4rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, #16161c 0%, #0b0b0e 100%);
+  border: 1px solid var(--gold-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  transition: var(--transition);
+}
+
+.course-card:hover {
+  border-color: var(--gold-border-strong);
+  transform: translateY(-5px);
+}
+
+.course-card__badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 0.8rem;
+}
+
+.course-card__title {
+  font-size: 1.7rem;
+  margin-bottom: 0.75rem;
+}
+
+.course-card__desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   8. INSTAGRAM & TESTIMONIALS
+   ========================================================================== */
+
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.ig-tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--gold-border);
+}
+
+.ig-tile__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 7, 9, 0.78);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: var(--gold-light);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.ig-tile:hover .ig-tile__overlay {
+  opacity: 1;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.testimonial-card {
+  padding: 2rem;
+}
+
+.testimonial-card__stars {
+  color: var(--gold-primary);
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+
+.testimonial-card__quote {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial-card__author {
+  font-size: 0.82rem;
+  color: var(--gold-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   9. BOOKING & CONTACT
+   ========================================================================== */
+
+.booking-split {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 2.5rem;
+  padding: 2.75rem;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.form-control {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-border);
+  background: rgba(7, 7, 9, 0.75);
+  color: var(--text-ivory);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.form-control:focus {
+  border-color: var(--gold-primary);
+}
+
+.booking-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-block h4 {
+  font-size: 1.5rem;
+  color: var(--gold-light);
+  margin-bottom: 0.4rem;
+}
+
+.info-block p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.booking-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.booking-social-row .btn--glass-dark {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.78rem;
+}
+
+.btn--instagram {
+  padding: 0.7rem 1.15rem;
+  font-size: 0.78rem;
+  background: linear-gradient(135deg, rgba(245, 133, 41, 0.16) 0%, rgba(221, 42, 123, 0.18) 50%, rgba(129, 52, 175, 0.18) 100%);
+  color: #f472b6;
+  border: 1px solid rgba(221, 42, 123, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.btn--instagram:hover {
+  background: linear-gradient(135deg, rgba(245, 133, 41, 0.28) 0%, rgba(221, 42, 123, 0.32) 50%, rgba(129, 52, 175, 0.32) 100%);
+  border-color: #f472b6;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn--whatsapp {
+  margin-left: auto;
+  padding: 0.7rem 1.15rem;
+  font-size: 0.78rem;
+  background: rgba(37, 211, 102, 0.14);
+  color: #4ade80;
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.btn--whatsapp:hover {
+  background: rgba(37, 211, 102, 0.25);
+  border-color: #4ade80;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.map-slot {
+  flex: 1;
+  min-height: 220px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--gold-border);
+  background: #0b0b0e;
+}
+
+.map-slot__iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  display: block;
+  filter: invert(90%) hue-rotate(180deg) saturate(1.15) contrast(95%);
+  transition: filter 0.35s ease;
+}
+
+.map-slot:hover .map-slot__iframe {
+  filter: invert(90%) hue-rotate(180deg) saturate(1.3) contrast(100%);
+}
+
+/* ==========================================================================
+   10. FOOTER & LIGHTBOX
+   ========================================================================== */
+
+.footer {
+  padding: 4.5rem 0 2rem;
+  border-top: 1px solid var(--gold-border);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer__title {
+  font-size: 1.15rem;
+  color: var(--gold-light);
+  margin-bottom: 1rem;
+}
+
+.footer__links li {
+  margin-bottom: 0.6rem;
+}
+
+.footer__links a {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer__links a:hover {
+  color: var(--gold-primary);
+}
+
+.footer__bottom {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--gold-border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(10px);
+  display: none;
+  place-items: center;
+  z-index: 2000;
+  padding: 1.5rem;
+}
+
+.lightbox.is-open {
+  display: grid;
+}
+
+.lightbox__dialog {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gold-border-strong);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border-strong);
+  background: rgba(7, 7, 9, 0.8);
+  color: var(--gold-light);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+  .navbar__links.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(7, 7, 9, 0.96);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--gold-border);
+  }
+  .navbar__toggle {
+    display: flex;
+  }
+  .gallery-bento {
+    grid-template-columns: 1fr;
+  }
+  .work-card,
+  .work-card--wide {
+    grid-column: span 1;
+  }
+  .founder-grid,
+  .booking-split,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   LUXURY MOTIONS & MICRO-INTERACTIONS
+   ========================================================================== */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 24px 2px rgba(212, 175, 55, 0.35);
+  }
+}
+
+.hero__scroll-hint {
+  animation: floatSlow 3s ease-in-out infinite;
+}
+
+.btn--maroon {
+  animation: goldPulse 4s ease-in-out infinite;
+}
+
+.glass-card,
+.work-card,
+.course-card,
+.reel-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s ease;
+}
+
+.glass-card:hover,
+.work-card:hover,
+.course-card:hover,
+.reel-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.18);
+  border-color: var(--gold-border-strong);
+}
+
+/* ==========================================================================
+   SCROLLING PARALLAX BACKGROUND & ENHANCED GLASSY FEEL
+   ========================================================================== */
+.section {
+  background: rgba(10, 10, 14, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.section--warm {
+  background: rgba(18, 16, 20, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+.section--cocoa {
+  background: rgba(14, 12, 16, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-card,
+.course-card,
+.work-card {
+  background: rgba(18, 18, 24, 0.52);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+/* ==========================================================================
+   FOUNDER BOX, STAGGERED SERVICES & WORK IMAGES
+   ========================================================================== */
+.founder-box {
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border-radius: var(--radius-lg);
+}
+
+.work-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-card:hover .work-img,
+.service-row:hover .work-img {
+  transform: scale(1.05);
+}
+
+.services-staggered {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+
+.service-row--reverse .service-row__media {
+  order: 2;
+}
+
+.service-row__media {
+  height: 280px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--gold-border);
+}
+
+.service-row__body {
+  padding: 0.5rem 1rem;
+}
+
+@media (max-width: 768px) {
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .service-row--reverse .service-row__media {
+    order: 0;
+  }
+
+  .service-row__media {
+    height: 220px;
+  }
+}
+
+/* ==========================================================================
+   FIXED SCREENSAVER BACKGROUND & COMPACT ELEGANT FOUNDER + ALIGNMENTS
+   ========================================================================== */
+.bg-screensaver {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-obsidian);
+}
+
+.bg-screensaver__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.8s ease-in-out, transform 8s ease-out;
+}
+
+.bg-screensaver__slide.is-active {
+  opacity: 0.42;
+  transform: scale(1);
+}
+
+.bg-screensaver__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 7, 9, 0.55) 0%, rgba(7, 7, 9, 0.72) 50%, rgba(7, 7, 9, 0.82) 100%);
+}
+
+/* Compact, ultra-elegant Founder Box */
+.founder-box {
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 1.5rem 2rem;
+  gap: 2rem;
+}
+
+.founder-box .founder-frame {
+  max-height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.founder-box .founder-copy p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
+/* Varied Alignments for Editorial Flow */
+#services .section-header {
+  text-align: left;
+  margin-inline: 0;
+  max-width: 620px;
+}
+
+#works .section-header {
+  text-align: right;
+  margin-left: auto;
+  margin-right: 0;
+  max-width: 620px;
+}
+
+.service-row:nth-child(odd) {
+  margin-right: 4%;
+}
+
+.service-row:nth-child(even) {
+  margin-left: 4%;
+}
+
+
+/* ==========================================================================
+   COMPACT LEFT FOUNDER BOX + BLENDED RIGHT IMAGE + CINEMATIC LUXURY POLISH
+   ========================================================================== */
+.founder-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 460px) 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.founder-box--compact {
+  padding: 1.75rem 2rem;
+  border-radius: 28px 10px 28px 10px;
+}
+
+.founder-box--compact p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+}
+
+.founder-blend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.founder-blend__img {
+  width: 100%;
+  max-width: 480px;
+  max-height: 440px;
+  object-fit: cover;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 52%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, #000 52%, transparent 82%);
+  filter: contrast(1.06) brightness(1.04);
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Cinematic & Animated Luxury Polish */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+}
+
+.hero__slide.is-active,
+.bg-screensaver__slide.is-active {
+  animation: kenBurns 14s ease-in-out infinite alternate;
+}
+
+.hero__title,
+.section-title {
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.75), 0 0 22px rgba(212, 175, 55, 0.16);
+}
+
+@media (max-width: 860px) {
+  .founder-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   REFINED HEADING SIZES, BOX MOVEMENT & GRAPHIC VISUAL IMPACT
+   ========================================================================== */
+.hero__title {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  letter-spacing: 0.03em;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  letter-spacing: 0.02em;
+}
+
+/* Subtle continuous luxury box movement + graphic gold glow */
+@keyframes cardBreathe {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.18);
+  }
+  50% {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), 0 0 22px rgba(212, 175, 55, 0.22);
+  }
+}
+
+.glass-card,
+.service-row,
+.course-card {
+  animation: cardBreathe 6s ease-in-out infinite;
+}
+
+.service-row:nth-child(even) {
+  animation-delay: 1.5s;
+}
+
+/* Graphic Visual Impact: Soft Golden Ambient Orbs */
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+  top: -120px;
+  right: -100px;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+/* ==========================================================================
+   COMPACT FOUNDER BOX, SMALLER LETTERS & COLORFUL BRIDAL ACCENTS
+   ========================================================================== */
+html {
+  font-size: 14px;
+}
+
+.hero__title {
+  font-size: clamp(1.85rem, 3.5vw, 2.8rem);
+}
+
+.section-title {
+  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+}
+
+.founder-split {
+  grid-template-columns: minmax(250px, 380px) 1fr;
+  gap: 1.75rem;
+}
+
+.founder-box--compact {
+  padding: 1.25rem 1.5rem;
+}
+
+.founder-box--compact .section-title {
+  font-size: 1.45rem;
+}
+
+.founder-box--compact p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-bottom: 0.55rem;
+}
+
+.founder-blend__img {
+  max-width: 340px;
+  max-height: 310px;
+}
+
+/* Colorful bridal jewel-tone ambient glow */
+.section::before {
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.14) 0%, rgba(212, 175, 55, 0.12) 45%, transparent 72%);
+}
+
+/* ==========================================================================
+   GURPREET PORTRAIT BOX FRAMING (CRISP, GOLD-BORDERED, NO SECTION BG)
+   ========================================================================== */
+.founder-blend__img--portrait {
+  width: 100%;
+  max-width: 300px;
+  height: 360px;
+  object-fit: cover;
+  object-position: center 10%;
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 24px 8px 24px 8px;
+  border: 1.5px solid var(--gold-border-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.18);
+  animation: none;
+}
+
+/* ==========================================================================
+   UNIFIED EDITORIAL ABOUT US BOX (TRANSPARENT-BLENDED PHOTO + FLOWING TEXT)
+   ========================================================================== */
+.about-editorial {
+  max-width: 960px;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: 36px 12px 36px 12px;
+}
+
+.about-editorial__header {
+  border-bottom: 1px solid var(--gold-border);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-editorial__title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-top: 0.25rem;
+}
+
+.about-editorial__grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.about-editorial__lead {
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  line-height: 1.65;
+  margin-bottom: 0.9rem;
+}
+
+.about-editorial__copy p:not(.about-editorial__lead) {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.about-editorial__media {
+  display: flex;
+  justify-content: center;
+}
+
+.about-editorial__img {
+  width: 100%;
+  max-width: 240px;
+  height: 280px;
+  object-fit: cover;
+  object-position: center 10%;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 50%, transparent 85%);
+  mask-image: radial-gradient(ellipse at center, #000 50%, transparent 85%);
+}
+
+@media (max-width: 768px) {
+  .about-editorial__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-editorial__media {
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.22) 0%, rgba(7, 7, 9, 0.92) 72%);
+  border: 1px solid var(--gold-border);
+  border-radius: 24px 8px 24px 8px;
+  padding: 0.75rem;
+  box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.12), 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   MAKEUP KIT BASE + TRANSPARENT SCREENSAVER + FULL-FACE PORTRAIT FRAMING
+   ========================================================================== */
+.bg-screensaver__base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.bg-screensaver__slide {
+  object-position: center 15%;
+  mix-blend-mode: screen;
+}
+
+.bg-screensaver__slide.is-active {
+  opacity: 0.38;
+}
+
+.work-img--portrait {
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+.service-row__media {
+  height: 360px;
+}
+
+.work-card__media {
+  aspect-ratio: 3 / 4;
+  height: auto;
+}
+
+/* Slow-motion magical pop-up for About Us */
+.about-editorial.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.94);
+  transition: opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-editorial.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Official Gold-on-Black Amy Logo Image (Transparent Black + Crisp Gold) */
+.brand-logo-img {
+  height: 68px;
+  width: 195px;
+  object-fit: cover;
+  object-position: 82% 24%;
+  background: transparent;
+  mix-blend-mode: screen;
+  filter: contrast(1.45) brightness(1.15);
+  display: block;
+}
+
+.brand-logo-img--footer {
+  height: 82px;
+  width: 230px;
+}
+
+/* ==========================================================================
+   LIQUID-GLASS EDITORIAL UPGRADE (WARM TRANSLUCENCY, LOGO PILL & PARALLAX)
+   ========================================================================== */
+
+/* 1. Glassy Logo Pill Container (No Black Box) */
+.navbar__logo,
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(242, 228, 212, 0.14);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(243, 229, 171, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* 2. Sleek Compact Hero (76vh) so About Us appears on first scroll */
+.hero {
+  min-height: 76vh;
+}
+
+/* 3. Translucent Warm-Glass Sections & Cocoa Dust Glass */
+.navbar {
+  background: rgba(24, 18, 20, 0.35);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(243, 229, 171, 0.18);
+}
+
+.section {
+  background: rgba(242, 228, 212, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.section--warm {
+  background: rgba(242, 228, 212, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.section--cocoa,
+.footer {
+  background: rgba(53, 41, 45, 0.72);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+/* 4. Visible Transparent Scrolling Background with Scroll-Linked Drift */
+.bg-screensaver__base {
+  opacity: 0.72;
+  transform: translate3d(0, calc(var(--scroll-p, 0) * -28px), 0) scale(1.04);
+  transition: transform 0.15s linear;
+}
+
+.bg-screensaver__slide.is-active {
+  opacity: 0.48;
+}
+
+.bg-screensaver__overlay {
+  background: linear-gradient(180deg, rgba(16, 12, 14, 0.42) 0%, rgba(16, 12, 14, 0.58) 55%, rgba(16, 12, 14, 0.72) 100%);
+}
+
+/* 5. Upgraded Warm Luxury Glass Cards & Inputs */
+.glass-card,
+.service-row,
+.work-card,
+.reel-card,
+.course-card,
+.testimonial-card,
+.booking-split {
+  background: rgba(26, 20, 22, 0.56);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(243, 229, 171, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.form-control {
+  background: rgba(242, 228, 212, 0.1);
+  border: 1px solid rgba(243, 229, 171, 0.28);
+  color: var(--text-ivory);
+  backdrop-filter: blur(10px);
+}
+
+.work-card__caption,
+.reel-card__label {
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 12, 14, 0.86) 100%);
+}
+
+/* 6. Tactile Hover States & Reduced Motion Support */
+.glass-card:hover,
+.service-row:hover,
+.work-card:hover,
+.reel-card:hover,
+.course-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(243, 229, 171, 0.58);
+}
+
+.filter-pill.is-active {
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   REDUCED GLASSY EFFECT — WARM BLACK & GOLD PREMIUM + GOLD-ONLY AMY LOGO
+   ========================================================================== */
+.navbar__logo,
+.footer__logo {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+}
+
+.navbar {
+  background: rgba(7, 7, 9, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.section {
+  background: rgba(10, 9, 10, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.section--warm {
+  background: rgba(20, 16, 14, 0.88);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.section--cocoa,
+.footer {
+  background: rgba(12, 10, 11, 0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.glass-card,
+.service-row,
+.work-card,
+.reel-card,
+.course-card,
+.testimonial-card,
+.booking-split {
+  background: linear-gradient(145deg, rgba(22, 18, 16, 0.92), rgba(12, 10, 11, 0.96));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* Full-Screen Hero */
+.hero {
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   NEW EDITORIAL BENTO TEMPLATE FOR SERVICES & ANIMATED MOVEMENT
+   ========================================================================== */
+.services-staggered {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.service-row,
+.service-row:nth-child(odd),
+.service-row:nth-child(even) {
+  margin: 0;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: cardFloat 5.5s ease-in-out infinite;
+}
+
+.service-row:nth-child(2) { animation-delay: 0.8s; }
+.service-row:nth-child(3) { animation-delay: 1.6s; }
+.service-row:nth-child(4) { animation-delay: 2.4s; }
+
+.service-row--reverse .service-row__media {
+  order: 0;
+}
+
+.service-row__media {
+  height: 280px;
+  border-radius: 14px;
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.work-card,
+.course-card,
+.testimonial-card {
+  animation: cardFloat 6.5s ease-in-out infinite;
+}
+
+.work-card:hover,
+.service-row:hover,
+.course-card:hover,
+.testimonial-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: var(--gold-primary);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75), 0 0 26px rgba(212, 175, 55, 0.25);
+}
+
+@media (max-width: 768px) {
+  .services-staggered {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   FULL-PAGE SERVICE SHOWCASE REDESIGN + AMAZING MOVEMENTS
+   ========================================================================== */
+.services-staggered {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.service-row,
+.service-row:nth-child(odd),
+.service-row:nth-child(even) {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  min-height: 72vh;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 28px;
+  animation: none;
+}
+
+.service-row--reverse .service-row__media {
+  order: 2;
+}
+
+.service-row__media {
+  height: 58vh;
+  min-height: 360px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.service-row__media .work-img {
+  animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+.service-row__body {
+  padding: 1rem;
+}
+
+.service-row__body .service-card__title {
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  margin-bottom: 0.75rem;
+}
+
+.service-row__body .service-card__desc {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 860px) {
+  .service-row,
+  .service-row:nth-child(odd),
+  .service-row:nth-child(even) {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 1.5rem;
+  }
+
+  .service-row--reverse .service-row__media {
+    order: 0;
+  }
+
+  .service-row__media {
+    height: 340px;
+    min-height: 0;
+  }
+}
+
+/* Centered & Balanced Curated Portfolio Header */
+#works .section-header {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 720px;
+}
+
+/* ==========================================================================
+   LUXURY PHOTO ALBUM PORTFOLIO (COMPACT IMAGES + GOLD ALBUM FRAMES)
+   ========================================================================== */
+.gallery-bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.work-card--wide {
+  grid-column: span 1;
+}
+
+.work-card {
+  padding: 0.65rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(24, 20, 18, 0.94), rgba(10, 9, 10, 0.98));
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.work-card__media {
+  height: 240px;
+  aspect-ratio: auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.work-card__caption {
+  padding: 0.75rem 0.4rem 0.25rem;
+  position: static;
+  background: transparent;
+}
+
+/* Slow Zoom-In Motion on Service Box Images */
+@keyframes slowZoomIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.14);
+  }
+}
+
+.service-row__media .work-img {
+  animation: slowZoomIn 16s ease-in-out infinite alternate;
+}
+
+/* Show Full-Size Images Without Cropping */
+.work-img,
+.work-img--portrait {
+  object-fit: contain;
+  object-position: center;
+  background: #0a090a;
+}
+
+/* ==========================================================================
+   UNIQUE 1 -> 2 -> 1 SPOTLIGHT EDITORIAL SERVICES LAYOUT
+   ========================================================================== */
+.services-staggered {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.service-row,
+.service-row:nth-child(odd),
+.service-row:nth-child(even) {
+  min-height: auto;
+  padding: 1.5rem;
+  gap: 1.5rem;
+  border-radius: 24px;
+}
+
+/* 1st & 4th Services: Full-Width Spotlight Rows */
+.service-row:nth-child(1),
+.service-row:nth-child(4) {
+  grid-column: 1 / -1;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+}
+
+/* 2nd & 3rd Services: Side-by-Side Vertical Feature Cards */
+.service-row:nth-child(2),
+.service-row:nth-child(3) {
+  grid-template-columns: 1fr;
+}
+
+.service-row:nth-child(2) .service-row__media,
+.service-row:nth-child(3) .service-row__media {
+  height: 320px;
+  min-height: 0;
+}
+
+.service-row:nth-child(1) .service-row__media,
+.service-row:nth-child(4) .service-row__media {
+  height: 380px;
+  min-height: 0;
+}
+
+@media (max-width: 860px) {
+  .services-staggered {
+    grid-template-columns: 1fr;
+  }
+
+  .service-row:nth-child(1),
+  .service-row:nth-child(4) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   TWINKLING GOLDEN STARS SCREENSAVER OVERLAY
+   ========================================================================== */
+@keyframes goldenStarsTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-8px);
+  }
+}
+
+.bg-screensaver::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #f3e5ab 100%, transparent),
+    radial-gradient(2.5px 2.5px at 28% 42%, #d4af37 100%, transparent),
+    radial-gradient(1.5px 1.5px at 45% 22%, #fff8dc 100%, transparent),
+    radial-gradient(2px 2px at 64% 68%, #f3e5ab 100%, transparent),
+    radial-gradient(2.5px 2.5px at 78% 28%, #d4af37 100%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 76%, #f3e5ab 100%, transparent),
+    radial-gradient(2px 2px at 18% 82%, #d4af37 100%, transparent),
+    radial-gradient(1.8px 1.8px at 54% 88%, #fff8dc 100%, transparent),
+    radial-gradient(2px 2px at 92% 14%, #f3e5ab 100%, transparent);
+  animation: goldenStarsTwinkle 5s ease-in-out infinite;
+}
+
+/* Make Makeup Kit & Salon Backgrounds Clearly Visible Top-to-Bottom */
+.section {
+  background: rgba(10, 9, 10, 0.45);
+}
+
+.section--warm {
+  background: rgba(18, 14, 12, 0.5);
+}
+
+.section--cocoa {
+  background: rgba(14, 11, 12, 0.6);
+}
+
+/* Glassy Cards Letting Background Shine Through */
+.glass-card,
+.service-row,
+.work-card,
+.reel-card,
+.course-card,
+.testimonial-card,
+.booking-split {
+  background: rgba(16, 13, 14, 0.42);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* Make Makeup Brush & Kit Background Clearly Visible */
+.bg-screensaver__base {
+  opacity: 0.95;
+}
+
+.bg-screensaver__overlay {
+  background: linear-gradient(180deg, rgba(10, 8, 9, 0.22) 0%, rgba(10, 8, 9, 0.34) 55%, rgba(10, 8, 9, 0.45) 100%);
+}
+
+/* Keep Sections Transparent & Unblurred so Makeup Brush/Kit Background Shines Clearly */
+.section,
+.section--warm {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Ensure About Us & Reveal Elements Never Stay Hidden */
+.about-editorial,
+.about-editorial.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   PRESENTATION-STYLE ABOUT US (BOX-FREE) & INTERACTIVE SERVICE SHOWCASE
+   ========================================================================== */
+.about-presentation {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.about-presentation__title {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  margin: 0.35rem 0 1.25rem;
+}
+
+.about-presentation__lead {
+  font-size: 1.08rem;
+  color: var(--gold-light);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.about-presentation__left p:not(.about-presentation__lead) {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin-bottom: 0.9rem;
+}
+
+.about-presentation__right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.about-presentation__portrait {
+  border-radius: 24px 8px 24px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 229, 171, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.about-presentation__img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: center 10%;
+  animation: slowZoomIn 16s ease-in-out infinite alternate;
+}
+
+.achievements-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.achievement-item {
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(53, 41, 45, 0.55);
+  border: 1px solid rgba(242, 228, 212, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.achievement-item__num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.achievement-item__label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Slide-in Presentation Reveals */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Interactive Service Showcase */
+.service-showcase {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.service-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.service-tab {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 16px;
+  background: rgba(20, 16, 18, 0.65);
+  border: 1px solid rgba(242, 228, 212, 0.16);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              background 0.35s ease;
+}
+
+.service-tab:hover,
+.service-tab.is-active {
+  transform: translateX(6px);
+  background: rgba(53, 41, 45, 0.72);
+  border-color: rgba(242, 228, 212, 0.65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.service-tab__icon {
+  font-size: 1.25rem;
+  color: var(--gold-light);
+  margin-top: 0.15rem;
+}
+
+.service-tab__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--text-ivory);
+  margin-bottom: 0.25rem;
+}
+
+.service-tab__desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.service-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border-radius: 22px;
+}
+
+.service-preview__media {
+  height: 380px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a090a;
+}
+
+.service-preview__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-preview__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.service-preview__caption {
+  font-size: 0.9rem;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+/* Staggered Reveal Delays for Grids */
+.gallery-bento > *:nth-child(2),
+.reels-grid > *:nth-child(2),
+.academy-grid > *:nth-child(2),
+.testimonials-grid > *:nth-child(2) { transition-delay: 0.12s; }
+
+.gallery-bento > *:nth-child(3),
+.reels-grid > *:nth-child(3),
+.academy-grid > *:nth-child(3),
+.testimonials-grid > *:nth-child(3) { transition-delay: 0.24s; }
+
+.gallery-bento > *:nth-child(4),
+.reels-grid > *:nth-child(4) { transition-delay: 0.36s; }
+
+@media (max-width: 900px) {
+  .about-presentation,
+  .service-showcase,
+  .about-presentation__right {
+    grid-template-columns: 1fr;
+  }
+
+  .service-preview__media {
+    height: 300px;
+  }
+}
+
+/* ==========================================================================
+   LIGHT-PASSING GOLD SHIMMER EFFECT ON EVERY HEADING
+   ========================================================================== */
+@keyframes goldLightSweep {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.hero__title,
+.section-title {
+  background: linear-gradient(110deg, #f3e5ab 22%, #fffbe6 48%, #d4af37 56%, #f3e5ab 82%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldLightSweep 6s linear infinite;
+}
+
+/* Portrait Caption & Slightly Larger About Us Content Font */
+.portrait-caption {
+  padding: 0.45rem 0.75rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  background: rgba(12, 10, 11, 0.85);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.about-presentation__lead {
+  font-size: 1.2rem;
+}
+
+.about-presentation__left p:not(.about-presentation__lead) {
+  font-size: 1.06rem;
+  line-height: 1.8;
+}
+
+/* Vertical Hero Slides: Natural Aspect Ratio with Black Side Blending */
+.hero__slide--vertical {
+  object-fit: contain !important;
+  background-color: #000000;
+}
+
+/* Extra clarity for first homepage hero image */
+.hero__slide--clarity {
+  filter: contrast(1.08) brightness(1.06) saturate(1.05);
+}
+
+/* Softly fade left/right borders of the second hero image */
+.hero__slide--fade-edges {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+/* High-Quality Crisp Rendering for 1st & 2nd Hero Images */
+.hero__slide--vertical {
+  image-rendering: high-quality;
+  filter: contrast(1.08) brightness(1.05) saturate(1.05);
+}
+
+/* Position Hero Text Lower So Face & Lips Stay Uncovered */
+.hero__content {
+  margin-top: 22vh;
+}
+
+/* About Us: Photo + Achievements in Same Luxury Box, Smaller Portrait */
+.about-presentation__right {
+  background: rgba(16, 13, 14, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 24px;
+  padding: 1.25rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.about-presentation__img {
+  height: 220px;
+}
+
+.about-presentation__left {
+  background: rgba(16, 13, 14, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 24px;
+  padding: 1.75rem 2rem;
+}
+
+/* ==========================================================================
+   REFINED ABOUT US (COMPACT ACHIEVEMENTS, WAVE MOTION, DOWN-TO-UP POPUP)
+   & SYMMETRICAL POP-UP SERVICES GRID
+   ========================================================================== */
+
+/* Compact Achievements Box */
+.achievements-stack {
+  gap: 0.55rem;
+}
+
+.achievement-item {
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(28, 22, 20, 0.82), rgba(14, 11, 12, 0.9));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.achievement-item__num {
+  font-size: 1.05rem;
+}
+
+.achievement-item__label {
+  font-size: 0.74rem;
+}
+
+/* Clear & Neat Gurpreet Caption */
+.portrait-caption {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #f3e5ab;
+}
+
+/* Shared Warm Black & Gold Box Fill */
+.about-presentation__left,
+.about-presentation__right,
+.service-row {
+  background: linear-gradient(145deg, rgba(26, 20, 18, 0.86), rgba(12, 10, 11, 0.92));
+  border: 1px solid rgba(212, 175, 55, 0.32);
+}
+
+/* Down-to-Up Pop-Up & Wave-Like Letter Motion for About Us */
+@keyframes waveReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-presentation__left .eyebrow,
+.about-presentation__left .section-title,
+.about-presentation__left p {
+  animation: waveReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-presentation__left .section-title { animation-delay: 0.12s; }
+.about-presentation__left .about-presentation__lead { animation-delay: 0.24s; }
+.about-presentation__left p:last-child { animation-delay: 0.36s; }
+
+/* Symmetrical 2x2 Aligned Services Grid with Pop-Up & Letter Motion */
+.services-staggered {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.service-row:nth-child(1),
+.service-row:nth-child(2),
+.service-row:nth-child(3),
+.service-row:nth-child(4) {
+  grid-column: auto;
+  grid-template-columns: 1fr;
+  padding: 1.35rem;
+  gap: 1.25rem;
+}
+
+.service-row:nth-child(1) .service-row__media,
+.service-row:nth-child(2) .service-row__media,
+.service-row:nth-child(3) .service-row__media,
+.service-row:nth-child(4) .service-row__media {
+  height: 300px;
+}
+
+.service-row__body .service-card__title {
+  font-size: 1.45rem;
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.service-row:hover .service-card__title {
+  transform: translateX(6px);
+  color: #f3e5ab;
+}
+
+.service-row:hover .service-card__link {
+  transform: translateX(8px);
+}
+
+@media (max-width: 860px) {
+  .services-staggered {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   ABOUT US POP-UP + WORD MOTION & ONE-BY-ONE ZIGZAG SERVICES TIMELINE
+   ========================================================================== */
+.about-presentation__left,
+.about-presentation__right {
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+.about-presentation__right {
+  animation-delay: 1s;
+}
+
+/* One-by-One Alternating Zigzag Services on Scroll */
+.services-staggered {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.service-row:nth-child(1),
+.service-row:nth-child(2),
+.service-row:nth-child(3),
+.service-row:nth-child(4) {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 2rem;
+  width: 88%;
+  padding: 1.5rem;
+  border-radius: 28px 10px 28px 10px;
+}
+
+.service-row:nth-child(odd) {
+  align-self: flex-start;
+}
+
+.service-row:nth-child(even) {
+  align-self: flex-end;
+  border-radius: 10px 28px 10px 28px;
+}
+
+.service-row--reverse .service-row__media {
+  order: 2;
+}
+
+.service-row:nth-child(1) .service-row__media,
+.service-row:nth-child(2) .service-row__media,
+.service-row:nth-child(3) .service-row__media,
+.service-row:nth-child(4) .service-row__media {
+  height: 320px;
+}
+
+@media (max-width: 860px) {
+  .service-row:nth-child(1),
+  .service-row:nth-child(2),
+  .service-row:nth-child(3),
+  .service-row:nth-child(4) {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .service-row--reverse .service-row__media {
+    order: 0;
+  }
+}
+
+/* Crisp, Well-Aligned Full-Visibility Frames for Bridal & All Services */
+.service-row:nth-child(1) .service-row__media,
+.service-row:nth-child(2) .service-row__media,
+.service-row:nth-child(3) .service-row__media,
+.service-row:nth-child(4) .service-row__media {
+  height: 360px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: #0a090a;
+}
+
+.work-card__media {
+  height: 300px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: #0a090a;
+}
+
+/* Hover Pop-Up on About Us, Gurpreet Profile & Achievements Boxes */
+.about-presentation__left,
+.about-presentation__portrait,
+.achievement-item {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.about-presentation__left:hover,
+.about-presentation__portrait:hover,
+.achievement-item:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--gold-primary);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.28);
+}
+
+/* ==========================================================================
+   SERVICE GALLERY CAROUSEL WITH LEFT/RIGHT SCROLL ARROWS
+   ========================================================================== */
+.service-gallery-panel {
+  margin-top: 2.5rem;
+  padding: 1.75rem;
+  border-radius: 24px;
+}
+
+.service-gallery-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.service-gallery-panel__title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--gold-light);
+}
+
+.service-gallery-panel__controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.gallery-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(20, 16, 18, 0.85);
+  color: var(--gold-light);
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-arrow:hover {
+  transform: scale(1.08);
+  background: rgba(212, 175, 55, 0.2);
+  border-color: var(--gold-primary);
+}
+
+.service-gallery-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-primary) transparent;
+}
+
+.service-gallery-item {
+  flex: 0 0 270px;
+  height: 350px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: #0a090a;
+  cursor: zoom-in;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.service-gallery-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-primary);
+}
+
+.service-gallery-item img,
+.service-gallery-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Pure Professional Photo Collage (#works) */
+.gallery-collage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gallery-collage .work-card {
+  padding: 0.4rem;
+  border-radius: 14px;
+}
+
+.gallery-collage .work-card__media {
+  height: 290px;
+  border-radius: 10px;
+}
+
+@media (max-width: 960px) {
+  .gallery-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .gallery-collage {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   UNIVERSAL GOLDEN LIGHT ON HOVER (ABOUT US, ALL BOXES & ALL WORDS)
+   ========================================================================== */
+.about-presentation__left:hover,
+.about-presentation__right:hover,
+.glass-card:hover,
+.service-row:hover,
+.work-card:hover,
+.course-card:hover,
+.testimonial-card:hover,
+.achievement-item:hover,
+.reel-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--gold-primary);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.78), 0 0 28px rgba(212, 175, 55, 0.36);
+}
+
+p, h1, h2, h3, h4, a, span {
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+p:hover, h1:hover, h2:hover, h3:hover, h4:hover, a:hover, span:hover {
+  color: #f3e5ab;
+  text-shadow: 0 0 14px rgba(212, 175, 55, 0.55);
+}
+
+/* Animated Demo Reel Motion */
+.reel-motion {
+  animation: slowZoomIn 10s ease-in-out infinite alternate;
+}
+
+/* Ensure all vertical hero slides show faces clearly & borderless */
+.hero__slide--vertical {
+  object-position: center top;
+  border: none;
+}
+
+/* Full-size centered & borderless alignment for 5th & 6th hero slides */
+.hero__slide--vertical {
+  object-fit: contain !important;
+  object-position: center center !important;
+  width: 100%;
+  height: 100%;
+  border: none !important;
+  outline: none !important;
+}
+
+/* 6th Hero Image: Shift down 25% more so full head & dressing are visible */
+.hero__slide--sixth {
+  padding-top: 25vh;
+  object-position: center bottom !important;
+}
+
+/* Lightbox Prev/Next Navigation Arrows */
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(12, 10, 11, 0.85);
+  color: var(--gold-light);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.lightbox__nav:hover {
+  transform: translateY(-50%) scale(1.08);
+  background: rgba(212, 175, 55, 0.25);
+  border-color: var(--gold-primary);
+}
+
+.lightbox__nav--prev { left: 1rem; }
+.lightbox__nav--next { right: 1rem; }
+
+/* Bring 1st and 2nd homepage hero images 5% down */
+.hero__slideshow .hero__slide:nth-child(1),
+.hero__slideshow .hero__slide:nth-child(2) {
+  padding-top: 5vh;
+}
+
+/* Remove border on 4th hero image & strengthen edge fade */
+.hero__slideshow .hero__slide:nth-child(4) {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+/* Mobile View Refinements */
+@media (max-width: 640px) {
+  .hero__content {
+    margin-top: 12vh;
+    padding-inline: 1rem;
+  }
+
+  .service-gallery-item {
+    flex: 0 0 82vw;
+    height: 300px;
+  }
+
+  .lightbox__nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.4rem;
+  }
+
+  .lightbox__nav--prev { left: 0.5rem; }
+  .lightbox__nav--next { right: 0.5rem; }
+}
+
+/* Fine-tuned vertical offsets for hero slides 2, 3, and 6 */
+.hero__slideshow .hero__slide:nth-child(2) {
+  padding-top: 3vh;
+}
+
+.hero__slideshow .hero__slide:nth-child(3) {
+  margin-top: -2vh;
+}
+
+.hero__slide--sixth {
+  padding-top: 20vh;
+}
+
+/* Single Unified Luxury Box for Logo + Nav Links + Book Appointment */
+.navbar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  padding: 0.75rem 0;
+}
+
+.navbar__inner {
+  background: rgba(14, 11, 12, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  border-radius: 999px;
+  padding: 0.4rem 1.25rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Structured Right Box: Gurpreet Portrait + Bio Top, 2x2 Achievements Below */
+.about-presentation__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-gurpreet-top {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.about-gurpreet-note {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.achievements-stack--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 640px) {
+  .about-gurpreet-top,
+  .achievements-stack--grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Matching Glassy Transparent Boxes for About Us & Gurpreet Achievements */
+.about-presentation__left,
+.about-presentation__right {
+  background: rgba(16, 13, 14, 0.36) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.38) !important;
+  height: 100%;
+}
+
+.achievements-stack--grid .achievement-item {
+  background: rgba(242, 228, 212, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  font-family: "Playfair Display", Georgia, serif;
+  animation: cardFloat 5s ease-in-out infinite;
+}
+
+.achievements-stack--grid .achievement-item:nth-child(2) { animation-delay: 0.6s; }
+.achievements-stack--grid .achievement-item:nth-child(3) { animation-delay: 1.2s; }
+.achievements-stack--grid .achievement-item:nth-child(4) { animation-delay: 1.8s; }
+
+.achievements-stack--grid .achievement-item__num {
+  font-style: italic;
+  color: #f3e5ab;
+}
+
+/* Portrait Left + Achievements One-by-One Right Inside Right Box */
+.about-presentation__right {
+  display: grid !important;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.portrait-caption {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #f3e5ab;
+  line-height: 1.35;
+}
+
+.portrait-caption span {
+  display: block;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .about-presentation__right {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================================
+   WHITE LIGHT SWEEP ON BUTTONS & TRANSPARENT BOX FOR SERVICE EXPLORE LINKS
+   ========================================================================== */
+@keyframes whiteLightSweep {
+  0% { left: -75%; }
+  100% { left: 135%; }
+}
+
+.btn--maroon {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--maroon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  transform: skewX(-20deg);
+  animation: whiteLightSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Transparent Glass Box for Every Service's Explore Link */
+.service-card__link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(243, 229, 171, 0.38);
+  color: var(--gold-light);
+}
+
+.service-card__link:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--gold-primary);
+}
+
+/* Compact, Attractive 8-Image Luxury Portfolio Collage */
+.gallery-collage {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  max-width: 1020px;
+  margin-inline: auto;
+}
+
+.gallery-collage .work-card {
+  padding: 0.45rem;
+  border-radius: 18px 6px 18px 6px;
+  background: linear-gradient(145deg, rgba(24, 19, 20, 0.88), rgba(10, 9, 10, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.gallery-collage .work-card__media {
+  height: 215px;
+  border-radius: 12px 4px 12px 4px;
+}
+
+@media (max-width: 900px) {
+  .gallery-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Glassy Prism Arrangement for Portfolio */
+.gallery-collage .work-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(212, 175, 55, 0.08) 50%, rgba(16, 13, 14, 0.45) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(212, 175, 55, 0.25),
+    0 18px 40px rgba(0, 0, 0, 0.5);
+  clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+}
+
+.gallery-collage .work-card__media {
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+}
+
+.gallery-collage .work-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: rgba(243, 229, 171, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 24px 50px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(212, 175, 55, 0.35);
+}
+
+/* ==========================================================================
+   HEADER ALIGNMENT, EDGE-TO-EDGE CARD PHOTOS (NO SIDE PADDING)
+   ========================================================================== */
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.brand-logo-img {
+  height: 46px;
+  width: 135px;
+  object-fit: cover;
+  object-position: 82% 24%;
+}
+
+/* Fill every card edge-to-edge with zero side padding/bars */
+.work-img,
+.work-img--portrait {
+  object-fit: cover !important;
+  object-position: center 15% !important;
+  width: 100%;
+  height: 100%;
+}
+
+.work-card,
+.gallery-collage .work-card {
+  padding: 0 !important;
+}
+
+/* Fill Service Gallery Carousel Items Edge-to-Edge (No Black Bars) */
+.service-gallery-item img,
+.service-gallery-item video {
+  object-fit: cover !important;
+  object-position: center 15% !important;
+  width: 100%;
+  height: 100%;
+}
+
+/* Show Full Uncropped Portrait in Service Row Cards (No Head Cropping) */
+.service-row__media .work-img,
+.service-row__media .work-img--portrait {
+  object-fit: contain !important;
+  object-position: center !important;
+  animation: none !important;
+  background: #0a090a;
+}
+
+/* Match Service Row Media Frame to Vertical Portrait Shape (Full Photo Visible) */
+.service-row__media {
+  aspect-ratio: 2 / 3;
+  height: 420px !important;
+  width: auto !important;
+  justify-self: center;
+}
+
+.service-row__media .work-img,
+.service-row__media .work-img--portrait {
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Perfect Full-Bleed Mobile Hero View (No Top Black Gap, Face Uncovered) */
+@media (max-width: 768px) {
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 2.5rem;
+  }
+
+  .hero__slideshow .hero__slide,
+  .hero__slideshow .hero__slide--vertical,
+  .hero__slideshow .hero__slide--sixth {
+    object-fit: cover !important;
+    object-position: center 15% !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .hero__content {
+    margin-top: 0 !important;
+  }
+}
+
+/* Align Logo Cleanly to the Left Side of Header */
+.navbar__logo {
+  margin-right: auto;
+  justify-content: flex-start;
+}
+
+/* Force Logo Left in Web & Mobile + Beautiful Square Portfolio Cards with Gold Border */
+.navbar__inner {
+  justify-content: flex-start !important;
+  gap: 1.5rem;
+}
+
+.navbar__actions {
+  margin-left: auto;
+}
+
+.brand-logo-img {
+  object-position: left center !important;
+  width: auto !important;
+  max-width: 140px;
+}
+
+/* Beautiful Square Portfolio Cards with Gold Border (No Prism Clip) */
+.gallery-collage .work-card,
+.gallery-collage .work-card__media {
+  clip-path: none !important;
+  border-radius: 14px !important;
+}
+
+.gallery-collage .work-card {
+  padding: 0.45rem !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 16px rgba(212, 175, 55, 0.18) !important;
+}
+
+.gallery-collage .work-card__media {
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+}
+
+/* Increased Suitable Logo Size in Header & Footer */
+.brand-logo-img {
+  height: 58px !important;
+  max-width: 175px !important;
+}
+
+.brand-logo-img--footer {
+  height: 88px !important;
+  max-width: 240px !important;
+}
+
+/* Zoom into Amy Logo Text Inside Image Without Changing Ribbon Height */
+.navbar__logo {
+  height: 44px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+}
+
+.navbar__logo .brand-logo-img {
+  height: 44px !important;
+  width: 145px !important;
+  max-width: 145px !important;
+  transform: scale(2.1);
+  transform-origin: 76% 24%;
+}
+
+/* Center Zoom on Amy Logo so It Stays Inside Visible Frame */
+.navbar__logo {
+  width: 150px;
+  justify-content: center;
+}
+
+.navbar__logo .brand-logo-img {
+  object-position: 75% 24% !important;
+  transform: scale(1.65);
+  transform-origin: center center;
+}
+
+/* Larger Amy Logo Anchored at Left Corner of Header Ribbon */
+.navbar__logo {
+  width: auto !important;
+  height: 52px !important;
+  justify-content: flex-start !important;
+  margin-right: auto;
+  overflow: visible !important;
+}
+
+.navbar__logo .brand-logo-img {
+  height: 52px !important;
+  width: 170px !important;
+  max-width: 170px !important;
+  object-position: 82% 24% !important;
+  transform: none !important;
+}
+
+/* Mobile View: Shift Amy Logo Tightly to the Left Side of Ribbon */
+@media (max-width: 768px) {
+  .navbar__logo {
+    margin-left: -72px;
+  }
+}
+
+/* Easy-to-Read Salon Highlight Points in About Us */
+.about-highlights {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.about-highlights li {
+  font-size: 0.92rem;
+  color: var(--text-ivory);
+  line-height: 1.5;
+}
+
+.about-highlights strong {
+  color: var(--gold-light);
+}
+
+/* Varied Framed-Box Portfolio Arrangement */
+.gallery-collage--framed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.gallery-collage--framed .work-card {
+  padding: 0.55rem !important;
+  background: linear-gradient(145deg, rgba(28, 22, 18, 0.92), rgba(10, 9, 10, 0.96)) !important;
+  border: 2px solid rgba(212, 175, 55, 0.55) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(243, 229, 171, 0.2) !important;
+}
+
+.gallery-collage--framed .work-card--tall {
+  grid-row: span 2;
+}
+
+.gallery-collage--framed .work-card--tall .work-card__media {
+  height: 100% !important;
+  aspect-ratio: auto !important;
+}
+
+@media (max-width: 768px) {
+  .gallery-collage--framed {
+    grid-template-columns: 1fr;
+  }
+  .gallery-collage--framed .work-card--tall {
+    grid-row: span 1;
+  }
+}
+
+/* Compact, Uniformly Arranged Portfolio Boxes with Golden Frames */
+.gallery-collage--framed {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0.85rem !important;
+  max-width: 660px !important;
+  margin-inline: auto !important;
+}
+
+.gallery-collage--framed .work-card--tall {
+  grid-row: span 1 !important;
+}
+
+.gallery-collage--framed .work-card {
+  padding: 0.35rem !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 14px rgba(212, 175, 55, 0.22) !important;
+}
+
+.gallery-collage--framed .work-card__media,
+.gallery-collage--framed .work-card--tall .work-card__media {
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  border-radius: 8px !important;
+}
+
+@media (max-width: 768px) {
+  .gallery-collage--framed {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Align Amy Logo Vertically on Same Baseline as HOME / ABOUT US */
+.navbar__logo .brand-logo-img {
+  margin-top: 14px;
+}
+
+/* Dynamic Editorial Masonry-Style Portfolio Arrangement */
+.gallery-collage--framed {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-rows: 110px;
+  gap: 0.9rem !important;
+  max-width: 820px !important;
+}
+
+.gallery-collage--framed .work-card:nth-child(1) { grid-column: span 2; grid-row: span 3; }
+.gallery-collage--framed .work-card:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage--framed .work-card:nth-child(3) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage--framed .work-card:nth-child(4) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage--framed .work-card:nth-child(5) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage--framed .work-card:nth-child(6) { grid-column: span 2; grid-row: span 3; }
+.gallery-collage--framed .work-card:nth-child(7) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage--framed .work-card:nth-child(8) { grid-column: span 2; grid-row: span 2; }
+.gallery-collage--framed .work-card:nth-child(9) { grid-column: span 2; grid-row: span 2; }
+
+.gallery-collage--framed .work-card__media,
+.gallery-collage--framed .work-card--tall .work-card__media {
+  height: 100% !important;
+  aspect-ratio: auto !important;
+}
+
+@media (max-width: 768px) {
+  .gallery-collage--framed {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 160px;
+  }
+  .gallery-collage--framed .work-card {
+    grid-column: span 1 !important;
+    grid-row: span 1 !important;
+  }
+  .gallery-collage--framed .work-card:nth-child(1),
+  .gallery-collage--framed .work-card:nth-child(6) {
+    grid-row: span 2 !important;
+  }
+}
+
+/* Upright video file requires no CSS rotation */
+
+/* Fit Lightbox Dialog Cleanly Around Opened Image/Video (No Bottom Black Space) */
+.lightbox__dialog {
+  width: auto !important;
+  height: auto !important;
+  max-width: 90vw !important;
+  max-height: 88vh !important;
+  aspect-ratio: auto !important;
+  background: transparent !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__img,
+.lightbox__video {
+  width: auto !important;
+  height: auto !important;
+  max-width: 90vw !important;
+  max-height: 88vh !important;
+  object-fit: contain !important;
+  display: block;
+}
+
+/* Smooth Rising Pop-Up Scroll Entrance for Service Boxes */
+.service-row.reveal {
+  opacity: 0;
+  transform: translateY(48px) scale(0.96);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+}
+
+.service-row.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.service-row:nth-child(2).reveal.is-visible { transition-delay: 0.08s; }
+.service-row:nth-child(3).reveal.is-visible { transition-delay: 0.14s; }
+.service-row:nth-child(4).reveal.is-visible { transition-delay: 0.2s; }
+
+/* First Hero Slide: 3-Image Trio (3rd Left, 1st Center, 2nd Right) */
+.hero__slide--trio {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  gap: 0;
+}
+
+.hero__trio-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.hero__trio-img--left,
+.hero__trio-img--right {
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+@media (max-width: 768px) {
+  .hero__slide--trio {
+    grid-template-columns: 1fr;
+  }
+  .hero__trio-img--left,
+  .hero__trio-img--right {
+    display: none;
+  }
+}
+
+/* Seamless Borderless Trio + Sequential Light Reveal (Left -> Center -> Right) */
+@keyframes trioLightReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(0.4) contrast(1.05);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.02) contrast(1.06);
+  }
+}
+
+.hero__slide--trio .hero__trio-img {
+  border: none !important;
+  outline: none !important;
+  opacity: 0;
+}
+
+.hero__slide--trio.is-active .hero__trio-img--center {
+  animation: trioLightReveal 1.8s ease-out 0s forwards;
+}
+
+.hero__slide--trio.is-active .hero__trio-img--left {
+  animation: trioLightReveal 1.8s ease-out 2.2s forwards;
+}
+
+.hero__slide--trio.is-active .hero__trio-img--right {
+  animation: trioLightReveal 1.8s ease-out 3.8s forwards;
+}
+
+/* Ultra-Smooth Crossfade Between All Hero Slides */
+.hero__slideshow .hero__slide {
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Apply the same trioLightReveal entrance style to every subsequent slide */
+.hero__slideshow .hero__slide.is-active:not(.hero__slide--trio) {
+  animation: trioLightReveal 1.8s ease-out forwards;
+}
+
+/* Ensure Services and all sections below never stay hidden at opacity: 0 */
+.reveal,
+.service-row.reveal {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Compact, Snug Lightbox Box That Fits Each Image With Zero Gaps (No Stretch/Zoom) */
+.lightbox__dialog {
+  width: fit-content !important;
+  height: fit-content !important;
+  max-width: min(460px, 86vw) !important;
+  max-height: min(620px, 78vh) !important;
+  background: #0a090a !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.5) !important;
+  border-radius: 16px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 28px rgba(212, 175, 55, 0.2) !important;
+}
+
+.lightbox__img {
+  width: auto !important;
+  height: auto !important;
+  max-width: min(460px, 86vw) !important;
+  max-height: min(620px, 78vh) !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 14px !important;
+}
+
+/* Hug Exact Image Proportions in Lightbox (Zero Black Gaps, No Stretching, Compact Size) */
+.lightbox__dialog {
+  width: auto !important;
+  height: auto !important;
+  max-width: 88vw !important;
+  max-height: 78vh !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.lightbox__img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 88vw !important;
+  max-height: 78vh !important;
+  object-fit: contain !important;
+  border-radius: 16px !important;
+}
+
+/* Tighter Spacing Between About Us & Services + Smooth Pop-Up Scroll Motion */
+#founder {
+  padding-bottom: 2.5rem;
+}
+
+#services {
+  padding-top: 2.5rem;
+}
+
+@keyframes sectionPopRise {
+  0% {
+    transform: translateY(34px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.section .is-visible {
+  animation: sectionPopRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fixed Uniform Gold-Bordered Lightbox Size + Full Edge-to-Edge Fill */
+.lightbox__dialog {
+  width: min(460px, 86vw) !important;
+  height: min(580px, 78vh) !important;
+  padding: 0 !important;
+  border: 2px solid rgba(212, 175, 55, 0.65) !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+
+.lightbox__img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 15% !important;
+  border-radius: 16px !important;
+}
+
+/* Lightbox: 2:3 Vertical Gold-Bordered Frame Showing Full Uncropped Image */
+.lightbox__dialog {
+  width: auto !important;
+  height: min(640px, 82vh) !important;
+  aspect-ratio: 2 / 3 !important;
+  max-width: 90vw !important;
+  background: #0a090a !important;
+}
+
+.lightbox__img {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+/* Portfolio: Compact Editorial Collage (Not Plain Squares) */
+.gallery-collage--framed .work-card__media img {
+  object-fit: cover !important;
+  object-position: center 12% !important;
+}
+
+/* Hug Exact Image Size (Zero Top/Bottom/Side Black Bars, No Stretching) */
+.lightbox__dialog {
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  max-width: 88vw !important;
+  max-height: 82vh !important;
+}
+
+.lightbox__img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 88vw !important;
+  max-height: 82vh !important;
+}
+
+/* Consistent Compact Lightbox Size Across All Folders/Sections */
+.lightbox__dialog,
+.lightbox__img {
+  max-width: min(440px, 86vw) !important;
+  max-height: min(540px, 75vh) !important;
+}
+
+/* Exact Same Fixed Box Size (360x540) for Every Opened Image */
+.lightbox__dialog {
+  width: min(360px, 86vw) !important;
+  height: min(540px, 75vh) !important;
+}
+
+.lightbox__img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 15% !important;
+}
+
+/* Mobile View: Move Hero Text Up 2% */
+@media (max-width: 768px) {
+  .hero__content {
+    margin-bottom: 2vh;
+  }
+}
+
+/* Mobile View: Move 5th Hero Slide (home-4.jpg) Up 2% */
+@media (max-width: 768px) {
+  .hero__slideshow .hero__slide:nth-child(5) {
+    margin-top: -2vh !important;
+  }
+}
+
+/* Mobile View: 5th Slide Up 2% More & 6th Slide Down 5% */
+@media (max-width: 768px) {
+  .hero__slideshow .hero__slide:nth-child(5) {
+    margin-top: -6vh !important;
+  }
+  .hero__slideshow .hero__slide:nth-child(6) {
+    padding-top: 7vh !important;
+  }
+}
+
+/* Transparent Salon Interior Background Slideshow Inside Left About Us Box Only */
+.about-presentation__left {
+  background-image:
+    linear-gradient(145deg, rgba(16, 13, 14, 0.78), rgba(12, 10, 11, 0.84)),
+    url("assets/about-bg-1.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  transition: background-image 1s ease-in-out;
+}
+
+/* Full Section Background for About Us (#founder) */
+#founder {
+  background-image:
+    linear-gradient(180deg, rgba(10, 8, 9, 0.68) 0%, rgba(10, 8, 9, 0.78) 100%),
+    url("assets/about-bg-2.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Remove background image inside the left About Us box */
+.about-presentation__left {
+  background-image: none !important;
+}
+
+/* Section-Specific Salon Interior Backgrounds */
+#services {
+  background-image: linear-gradient(180deg, rgba(10, 8, 9, 0.72), rgba(10, 8, 9, 0.82)), url("assets/sec-bg-2.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+#works,
+#contact {
+  background-image: linear-gradient(180deg, rgba(10, 8, 9, 0.72), rgba(10, 8, 9, 0.82)), url("assets/sec-bg-1.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+#reels {
+  background-image: linear-gradient(180deg, rgba(10, 8, 9, 0.72), rgba(10, 8, 9, 0.82)), url("assets/sec-bg-3.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+#academy {
+  background-image: linear-gradient(180deg, rgba(10, 8, 9, 0.74), rgba(10, 8, 9, 0.84)), url("assets/sec-bg-4.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+/* Mobile View Only: Adjust 5th (home-6) Down 5% and 6th (home-4) Up 2% */
+@media (max-width: 768px) {
+  .hero__slideshow .hero__slide:nth-child(5) {
+    margin-top: 0 !important;
+    padding-top: 5vh !important;
+  }
+  .hero__slideshow .hero__slide:nth-child(6) {
+    padding-top: 0 !important;
+    margin-top: -2vh !important;
+  }
+}
+
+/* Remove all section background images */
+#founder,
+#services,
+#works,
+#reels,
+#academy,
+#contact {
+  background-image: none !important;
+}
+
+/* Mobile View Only: 5th Slide Up 5% & 6th Slide Down 3% */
+@media (max-width: 768px) {
+  .hero__slideshow .hero__slide:nth-child(5) {
+    padding-top: 0 !important;
+    margin-top: -5vh !important;
+  }
+  .hero__slideshow .hero__slide:nth-child(6) {
+    padding-top: 0 !important;
+    margin-top: -5vh !important;
+  }
+}
+
+/* ==========================================================================
+   RESPECTFUL MEMORIAL TRIBUTE SECTION (#founder)
+   ========================================================================== */
+.tribute-card {
+  margin-top: 2.25rem;
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+  gap: 1.75rem;
+  background: rgba(16, 13, 14, 0.48);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.tribute-card__media {
+  width: 120px;
+  height: 145px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  background: #0a090a;
+}
+
+.tribute-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.tribute-card__label {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.tribute-card__quote {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-ivory);
+}
+
+@media (max-width: 640px) {
+  .tribute-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* Half-Box Left-Aligned Borderless Memorial Tribute */
+.tribute-card--half {
+  max-width: 50%;
+  grid-template-columns: 135px 1fr;
+  align-items: start;
+}
+
+.tribute-card__media--borderless {
+  width: 135px;
+  height: auto;
+  border: none !important;
+  background: transparent;
+}
+
+.tribute-card__media--borderless .tribute-card__img {
+  height: 155px;
+  border-radius: 12px;
+}
+
+.tribute-card__name {
+  margin-top: 0.45rem;
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  .tribute-card--half {
+    max-width: 100%;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+/* Right Column Stack: Sardar Savinder Pal Singh Top Half + Gurpreet Sidhu Bottom Half */
+.about-presentation__right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tribute-card--compact {
+  margin-top: 0 !important;
+  max-width: 100% !important;
+  padding: 1rem 1.25rem !important;
+  grid-template-columns: 95px 1fr !important;
+  gap: 1.1rem !important;
+}
+
+.tribute-card--compact .tribute-card__media--borderless {
+  width: 95px !important;
+}
+
+.tribute-card--compact .tribute-card__media--borderless .tribute-card__img {
+  height: 110px !important;
+}
+
+.tribute-card--compact .tribute-card__quote {
+  font-size: 0.86rem !important;
+  line-height: 1.5 !important;
+}
+
+@media (max-width: 640px) {
+  .tribute-card--compact {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Unique Floral Tribute Box Styling for Sardar Savinder Pal Singh */
+.tribute-card--compact {
+  position: relative;
+  background: linear-gradient(145deg, rgba(32, 24, 22, 0.85), rgba(14, 10, 12, 0.92)) !important;
+  border: 1.5px solid rgba(243, 229, 171, 0.45) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6), inset 0 0 28px rgba(212, 175, 55, 0.08) !important;
+}
+
+.tribute-card--compact::before,
+.tribute-card--compact::after {
+  content: "✿";
+  position: absolute;
+  font-size: 1.05rem;
+  color: rgba(243, 229, 171, 0.55);
+  pointer-events: none;
+}
+
+.tribute-card--compact::before {
+  top: 0.6rem;
+  right: 0.85rem;
+}
+
+.tribute-card--compact::after {
+  bottom: 0.55rem;
+  right: 0.85rem;
+}
+
+/* Remove black background around tribute portrait so it blends transparently */
+.tribute-card__img {
+  mix-blend-mode: lighten;
+}
+
+/* Single-line name + Hover Pop-Up & Golden Border on Tribute Box */
+.tribute-card__name {
+  white-space: nowrap;
+  font-size: 0.74rem;
+}
+
+.tribute-card--compact {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.tribute-card--compact:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--gold-primary) !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.38) !important;
+}
+
+/* Fit Sardar Savinder Pal Singh name cleanly under photo + Keep Gurpreet photo still */
+.tribute-card--compact {
+  grid-template-columns: 155px 1fr !important;
+}
+
+.tribute-card--compact .tribute-card__media--borderless {
+  width: 155px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tribute-card--compact .tribute-card__media--borderless .tribute-card__img {
+  width: 115px !important;
+  height: 120px !important;
+}
+
+.tribute-card__name {
+  white-space: nowrap;
+  font-size: 0.72rem;
+  text-align: center;
+  width: 100%;
+}
+
+.about-presentation__img {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Tighter Tribute Card Padding & Top-Center Portrait Framing */
+.tribute-card--compact {
+  padding: 0.85rem 1.15rem !important;
+  gap: 1rem !important;
+}
+
+.tribute-card__img {
+  object-fit: cover !important;
+  object-position: top center !important;
+}
+
+.about-presentation__right-col {
+  gap: 0.85rem !important;
+}
+
+/* Mobile View Only: 5th Slide Down 3% (-2vh) & 6th Slide Up 1% (-6vh) */
+@media (max-width: 768px) {
+  .hero__slideshow .hero__slide:nth-child(5) {
+    margin-top: -2vh !important;
+  }
+  .hero__slideshow .hero__slide:nth-child(6) {
+    margin-top: -6vh !important;
+  }
+}
+
+/* ==========================================================================
+   COMPACT SINGLE-VIEW BOOKING SECTION & 10-REVIEW AUTO-SCROLL MARQUEE
+   ========================================================================== */
+#contact {
+  padding: 2rem 0 !important;
+}
+
+#contact .section-header {
+  margin-bottom: 1.15rem !important;
+}
+
+#contact .booking-split {
+  padding: 1.25rem 1.5rem !important;
+  gap: 1.25rem !important;
+}
+
+#contact .form-group {
+  margin-bottom: 0.55rem !important;
+}
+
+#contact .map-slot {
+  height: 115px !important;
+  min-height: 0 !important;
+}
+
+/* 10-Review Compact Horizontal Auto-Scrolling Marquee */
+.testimonials-marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+@keyframes reviewsScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.testimonials-grid--marquee {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 1rem !important;
+  width: max-content;
+  animation: reviewsScroll 38s linear infinite;
+}
+
+.testimonials-marquee-wrap:hover .testimonials-grid--marquee {
+  animation-play-state: paused;
+}
+
+.testimonials-grid--marquee .testimonial-card {
+  flex: 0 0 265px;
+  padding: 1rem 1.15rem !important;
+  border-radius: 14px !important;
+  animation: none !important;
+}
+
+.testimonials-grid--marquee .testimonial-card__quote {
+  font-size: 0.84rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 0.6rem !important;
+}
+
+.testimonials-grid--marquee .testimonial-card__author {
+  font-size: 0.76rem !important;
+  color: var(--gold-light);
+}
+
+/* Compact, Attractive Academy Course Cards with Top Image */
+.academy-grid {
+  gap: 1.35rem !important;
+}
+
+.course-card {
+  padding: 1rem !important;
+  border-radius: 20px !important;
+}
+
+.course-card__media {
+  width: 100%;
+  height: 145px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.course-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.course-card__title {
+  font-size: 1.2rem !important;
+}
+
+.course-card__desc {
+  font-size: 0.86rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Compact, Balanced Academy Grid & Clean 4:3 Image Framing */
+.academy-grid {
+  max-width: 900px !important;
+  margin-inline: auto !important;
+  gap: 1.15rem !important;
+}
+
+.course-card {
+  padding: 0.9rem !important;
+  justify-content: space-between !important;
+}
+
+.course-card__media {
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.course-card__media img {
+  object-fit: cover !important;
+  object-position: center 12% !important;
+}
+
+/* Force All 3 Academy Course Cards in One Single Compact Row */
+.academy-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  max-width: 960px !important;
+  gap: 1.1rem !important;
+}
+
+.course-card__media {
+  height: 120px !important;
+  aspect-ratio: auto !important;
+}
+
+@media (max-width: 768px) {
+  .academy-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Match Tribute Box Golden Hover Border & Glow on About Us & Gurpreet Boxes */
+.about-presentation__left,
+.about-presentation__right {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.about-presentation__left:hover,
+.about-presentation__right:hover {
+  transform: translateY(-6px) scale(1.02) !important;
+  border-color: var(--gold-primary) !important;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.75), 0 0 28px rgba(212, 175, 55, 0.38) !important;
+}
+
+/* Center Footer Copyright Line */
+.footer__bottom {
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* Smooth Rising Pop-Up Animation for Luxury Salon Services Heading */
+@keyframes servicesHeadingRise {
+  0% {
+    opacity: 0;
+    transform: translateY(38px) scale(0.95);
+    letter-spacing: 0.08em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.02em;
+  }
+}
+
+#services .section-header.is-visible .eyebrow {
+  animation: servicesHeadingRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+}
+
+#services .section-header.is-visible .section-title {
+  animation: servicesHeadingRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both,
+             goldLightSweep 6s linear infinite;
+}
+
+#services .section-header.is-visible .section-subtitle {
+  animation: servicesHeadingRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+/* ==========================================================================
+   UNIFIED OUT-OF-THE-BOX SCROLL ANIMATIONS (NO CONFLICTS, STAYS VISIBLE)
+   ========================================================================== */
+.scroll-anim {
+  opacity: 0;
+  transform: translateY(34px) scale(0.97);
+  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--anim-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-anim.is-in {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Keep golden shimmer flowing smoothly on animated headings */
+.section-title.scroll-anim.is-in {
+  animation: goldLightSweep 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-anim {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   HEADING SCROLL-TRIGGERED UPWARD REVEAL & GOLD HIGHLIGHT ANIMATIONS
+   ========================================================================== */
+.heading-motion {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              letter-spacing 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--hm-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.heading-motion.is-heading-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Priority Main Service Headings (Stronger Upward Motion + Gold Highlight Bar) */
+.heading-motion--hero-service {
+  position: relative;
+  display: inline-block;
+  transform: translateY(34px) scale(0.96);
+  letter-spacing: 0.04em;
+  padding-bottom: 0.3rem;
+}
+
+.heading-motion--hero-service.is-heading-visible {
+  letter-spacing: 0.015em;
+}
+
+.heading-motion--hero-service::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #f3e5ab 0%, #d4af37 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+.heading-motion--hero-service.is-heading-visible::after {
+  width: 100%;
+}
+
+.service-row:hover .heading-motion--hero-service,
+.service-row:focus-visible .heading-motion--hero-service {
+  color: #f3e5ab;
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+}
+
+.service-row:hover .heading-motion--hero-service::after,
+.service-row:focus-visible .heading-motion--hero-service::after {
+  box-shadow: 0 0 14px rgba(243, 229, 171, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading-motion,
+  .heading-motion--hero-service {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .heading-motion--hero-service::after {
+    width: 100% !important;
+    transition: none !important;
+  }
+}
+
+/* Highlight Images Prominently Inside Every Service Box */
+.service-row__media {
+  height: 460px !important;
+  border: 2px solid rgba(212, 175, 55, 0.58) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72), 0 0 24px rgba(212, 175, 55, 0.22) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease !important;
+}
+
+.service-row:hover .service-row__media {
+  transform: scale(1.03);
+  border-color: #f3e5ab !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.8), 0 0 34px rgba(243, 229, 171, 0.35) !important;
+}
+
+.service-row__media .work-img,
+.service-row__media .work-img--portrait {
+  filter: contrast(1.04) brightness(1.03);
+}
+
+/* 3-Image Seamless Trio Background Inside Service Box (Homepage Hero Style) */
+.service-row--trio {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px !important;
+  overflow: hidden;
+  padding: 2rem !important;
+}
+
+.service-row__trio-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  z-index: 0;
+}
+
+.service-row__trio-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.service-row--trio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 8, 9, 0.42) 0%, rgba(10, 8, 9, 0.78) 100%);
+  pointer-events: none;
+}
+
+.service-row__body--overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+}
+
+/* Taller, Highlighted 3-Image Trio Service Boxes */
+.service-row--trio {
+  min-height: 460px !important;
+  padding: 2.5rem !important;
+}
+
+.service-row__trio-bg {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  background: rgba(212, 175, 55, 0.35) !important;
+}
+
+.service-row__trio-bg img {
+  object-fit: cover !important;
+  object-position: center 12% !important;
+  filter: contrast(1.05) brightness(1.05);
+}
+
+.service-row--trio::before {
+  background: linear-gradient(180deg, rgba(10, 8, 9, 0.22) 0%, rgba(10, 8, 9, 0.64) 100%) !important;
+}
+
+/* Highlighted Portfolio Collage Cards */
+.gallery-collage--framed .work-card img {
+  transition: opacity 0.55s ease, transform 0.6s ease;
+  filter: contrast(1.04) brightness(1.04);
+}
+
+/* Clean 2x2 Services Grid: Bridal (L) | All Makeup (R), Hair (L) | Nails (R) */
+.services-staggered {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.75rem !important;
+  align-items: stretch !important;
+}
+
+.services-staggered .service-row--trio {
+  width: 100% !important;
+  margin: 0 !important;
+  align-self: stretch !important;
+  min-height: 400px !important;
+  padding: 2rem !important;
+  border-radius: 20px !important;
+}
+
+@media (max-width: 860px) {
+  .services-staggered {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Fit Entire Portfolio (#works) in One Single Viewport Without Extra Scrolling */
+#works {
+  padding: 2rem 0 !important;
+}
+
+#works .section-header {
+  margin-bottom: 1rem !important;
+}
+
+#works .gallery-collage--framed {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-auto-rows: 165px !important;
+  gap: 0.75rem !important;
+  max-width: 1020px !important;
+  margin-inline: auto !important;
+}
+
+#works .gallery-collage--framed .work-card,
+#works .gallery-collage--framed .work-card:nth-child(n) {
+  grid-column: span 1 !important;
+  grid-row: span 1 !important;
+}
+
+#works .gallery-collage--framed .work-card:nth-child(1) {
+  grid-column: span 2 !important;
+  grid-row: span 2 !important;
+}
+
+@media (max-width: 768px) {
+  #works .gallery-collage--framed {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 150px !important;
+  }
+  #works .gallery-collage--framed .work-card:nth-child(1) {
+    grid-column: span 2 !important;
+    grid-row: span 1 !important;
+  }
+}
+
+/* Restore Clean One-by-One Alternating Zigzag Alignment for Services */
+.services-staggered {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2.25rem !important;
+}
+
+.services-staggered .service-row--trio {
+  width: 88% !important;
+  min-height: 390px !important;
+  padding: 2.25rem !important;
+  border-radius: 24px !important;
+}
+
+.services-staggered .service-row--trio:nth-child(odd) {
+  align-self: flex-start !important;
+  margin-right: auto !important;
+  margin-left: 0 !important;
+}
+
+.services-staggered .service-row--trio:nth-child(even) {
+  align-self: flex-end !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+@media (max-width: 860px) {
+  .services-staggered .service-row--trio {
+    width: 100% !important;
+  }
+}
+
+/* Larger, More Highlighted 3-Image Trio Service Boxes */
+.services-staggered .service-row--trio {
+  width: 94% !important;
+  min-height: 490px !important;
+}
+
+.services-staggered .service-row--trio::before {
+  background: linear-gradient(180deg, rgba(10, 8, 9, 0.14) 0%, rgba(10, 8, 9, 0.56) 100%) !important;
+}
+
+.services-staggered .service-row--trio .service-row__trio-bg img {
+  filter: contrast(1.06) brightness(1.08) saturate(1.05);
+}
+
+@media (max-width: 860px) {
+  .services-staggered .service-row--trio {
+    width: 100% !important;
+    min-height: 360px !important;
+  }
+}
+
+/* Special Golden Arch-Gallery Design for Portfolio (#works) */
+#works .gallery-collage--framed .work-card {
+  border-radius: 120px 120px 16px 16px !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
+  background: linear-gradient(160deg, rgba(32, 24, 20, 0.9), rgba(10, 9, 10, 0.96)) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(243, 229, 171, 0.22) !important;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease !important;
+}
+
+#works .gallery-collage--framed .work-card__media {
+  border-radius: 112px 112px 12px 12px !important;
+}
+
+#works .gallery-collage--framed .work-card:hover {
+  transform: translateY(-7px) scale(1.03) !important;
+  border-color: #f3e5ab !important;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.78), 0 0 26px rgba(212, 175, 55, 0.35) !important;
+}
+
+/* Luxury Wall Photo Frame Design for Portfolio (#works) */
+#works .gallery-collage--framed .work-card {
+  border-radius: 4px !important;
+  padding: 0.65rem !important;
+  background: #f3ede2 !important; /* Cream mat board */
+  border: 6px solid #b88e28 !important; /* Gold picture frame */
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2),
+    inset 0 2px 6px rgba(0, 0, 0, 0.25),
+    0 18px 34px rgba(0, 0, 0, 0.78),
+    0 4px 10px rgba(0, 0, 0, 0.6) !important;
+  transition: transform 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+#works .gallery-collage--framed .work-card__media {
+  border-radius: 2px !important;
+  border: 1px solid rgba(0, 0, 0, 0.18) !important;
+}
+
+#works .gallery-collage--framed .work-card:hover {
+  transform: translateY(-6px) scale(1.04) !important;
+  border-color: #d4af37 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 26px 48px rgba(0, 0, 0, 0.85),
+    0 0 22px rgba(212, 175, 55, 0.35) !important;
+}
+
+/* Perfectly Fill Bottom Row of Wall Gallery (Zero Empty Black Space) */
+#works .gallery-collage--framed .work-card:nth-child(8) {
+  grid-column: span 2 !important;
+}
+
+#works .gallery-collage--framed .work-card:nth-child(9) {
+  grid-column: span 3 !important;
+}
+
+/* Balanced 3x3 Framed Wall Gallery (Zero Empty Space, No Skinny Cropping) */
+#works .gallery-collage--framed {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: 195px !important;
+  max-width: 780px !important;
+  gap: 0.9rem !important;
+}
+
+#works .gallery-collage--framed .work-card:nth-child(1),
+#works .gallery-collage--framed .work-card:nth-child(8),
+#works .gallery-collage--framed .work-card:nth-child(9) {
+  grid-column: span 1 !important;
+  grid-row: span 1 !important;
+}
+
+/* Sleek, Refined Luxury Gallery Wall Frames (No Thick Borders) */
+#works .gallery-collage--framed .work-card {
+  padding: 0.3rem !important;
+  border: 2px solid rgba(212, 175, 55, 0.72) !important;
+  border-radius: 10px !important;
+  background: rgba(18, 14, 15, 0.92) !important;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(243, 229, 171, 0.2) !important;
+}
+
+#works .gallery-collage--framed .work-card:nth-child(even) {
+  border-radius: 22px 6px 22px 6px !important;
+}
+
+#works .gallery-collage--framed .work-card__media {
+  border-radius: 7px !important;
+  border: none !important;
+}
+
+#works .gallery-collage--framed .work-card:nth-child(even) .work-card__media {
+  border-radius: 18px 4px 18px 4px !important;
+}
+
+/* Mobile View: Cleanly Arrange All 3 Images Inside Every Service Box */
+@media (max-width: 768px) {
+  .services-staggered {
+    gap: 1.5rem !important;
+  }
+
+  .services-staggered .service-row--trio {
+    width: 100% !important;
+    min-height: 290px !important;
+    padding: 1.5rem 1.15rem !important;
+    border-radius: 18px !important;
+  }
+
+  .service-row__trio-bg {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 2px !important;
+  }
+
+  .service-row__trio-bg img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 15% !important;
+  }
+
+  .service-row__body--overlay {
+    padding: 0 !important;
+  }
+
+  .service-row__body--overlay .service-card__title {
+    font-size: 1.35rem !important;
+  }
+
+  .service-row__body--overlay .service-card__desc {
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+  }
+}
+
+/* Ensure Bridal Course image shows both faces cleanly */
+.course-card:first-child .course-card__media img {
+  object-fit: cover !important;
+  object-position: center 14% !important;
+}
+
+/* Show Full Uncropped Images in Academy Course Cards */
+.course-card__media {
+  height: 185px !important;
+  background: #0a090a !important;
+}
+
+.course-card__media img,
+.course-card:first-child .course-card__media img {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #0a090a !important;
+}
+
+/* Fill All 3 Academy Course Card Boxes Edge-to-Edge (No Black Side Bars) */
+.course-card__media img,
+.course-card:first-child .course-card__media img {
+  object-fit: cover !important;
+  object-position: center 14% !important;
+}
+
+/* Fix Dark Luxury Styling & Contrast for Select Dropdown Options */
+select.form-control,
+select.form-control option {
+  background-color: #161113 !important;
+  color: #f7f4ed !important;
+}
+
+/* Keep Autofilled Booking Form Inputs Dark with Gold Text */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus,
+.form-control:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #161113 inset !important;
+  -webkit-text-fill-color: #f3e5ab !important;
+  caret-color: #f3e5ab !important;
+}
+
+/* Dark & Gold Calendar Date Picker */
+input[type="date"].form-control {
+  color-scheme: dark;
+  color: #f3e5ab !important;
+}
+
+input[type="date"].form-control::-webkit-calendar-picker-indicator {
+  filter: invert(85%) sepia(36%) saturate(580%) hue-rotate(6deg) brightness(96%) contrast(92%);
+  cursor: pointer;
+}
+
+/* Explicit Left / Right Alignment for Services (Bridal L, All Makeup R, Hair L, Nails R) */
+.services-staggered .service-row[data-service-filter="bridal"],
+.services-staggered .service-row[data-service-filter="hair"] {
+  align-self: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.services-staggered .service-row[data-service-filter="editorial"],
+.services-staggered .service-row[data-service-filter="nails"] {
+  align-self: flex-end !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+/* Fill Lightbox Box Cleanly with Opened Video */
+.lightbox__video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 16px !important;
+}
+
+/* Fill Lightbox Frame Cleanly; Keep Contain in Fullscreen */
+.lightbox__video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 16px !important;
+}
+
+.lightbox__video:fullscreen,
+video:fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: #000 !important;
+}
