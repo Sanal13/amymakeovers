@@ -72,7 +72,22 @@ lightbox?.addEventListener("click", (e) => {
 const bookingForm = document.getElementById("bookingForm");
 bookingForm?.addEventListener("submit", (e) => {
   e.preventDefault();
-  alert("Thank you! Your appointment request has been received. We will contact you shortly.");
+  const name = document.getElementById("name")?.value.trim() || "";
+  const phone = document.getElementById("phone")?.value.trim() || "";
+  const service = document.getElementById("service")?.value.trim() || "";
+  const date = document.getElementById("date")?.value.trim() || "";
+  const message = document.getElementById("message")?.value.trim() || "";
+
+  const text =
+    `Hi Amy Makeovers & Academy! I would like to request an appointment.\n\n` +
+    `Name: ${name}\n` +
+    `Phone: ${phone}\n` +
+    `Service: ${service}\n` +
+    `Preferred Date: ${date}` +
+    (message ? `\nMessage: ${message}` : "");
+
+  const whatsappUrl = `https://wa.me/919990000807?text=${encodeURIComponent(text)}`;
+  window.open(whatsappUrl, "_blank", "noopener");
   bookingForm.reset();
 });
 
