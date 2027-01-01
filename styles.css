@@ -4811,3 +4811,151 @@ video:fullscreen {
   text-transform: uppercase;
   pointer-events: none;
 }
+
+/* Hide & Seek Happy New Year 2027 Peek-a-Boo Girl */
+.ny-peek {
+  position: fixed;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  opacity: 0;
+}
+
+.ny-peek.is-show {
+  opacity: 1;
+}
+
+.ny-peek.is-left {
+  left: 0;
+  top: 46%;
+  flex-direction: row-reverse;
+  transform: translateX(-115%);
+}
+.ny-peek.is-left.is-show {
+  transform: translateX(6px);
+}
+
+.ny-peek.is-right {
+  right: 0;
+  top: 46%;
+  flex-direction: row;
+  transform: translateX(115%);
+}
+.ny-peek.is-right.is-show {
+  transform: translateX(-6px);
+}
+
+.ny-peek.is-top-left {
+  left: 12px;
+  top: 76px;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  transform: translateY(-130%);
+}
+.ny-peek.is-top-left.is-show {
+  transform: translateY(0);
+}
+
+.ny-peek.is-top-right {
+  right: 12px;
+  top: 76px;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  transform: translateY(-130%);
+}
+.ny-peek.is-top-right.is-show {
+  transform: translateY(0);
+}
+
+.ny-peek.is-bottom-left {
+  left: 12px;
+  bottom: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  transform: translateY(115%);
+}
+.ny-peek.is-bottom-left.is-show {
+  transform: translateY(0);
+}
+
+.ny-peek.is-bottom-right {
+  right: 12px;
+  bottom: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  transform: translateY(115%);
+}
+.ny-peek.is-bottom-right.is-show {
+  transform: translateY(0);
+}
+
+.ny-peek.is-top-center {
+  left: 50%;
+  top: 76px;
+  flex-direction: column-reverse;
+  align-items: center;
+  transform: translate(-50%, -130%);
+}
+.ny-peek.is-top-center.is-show {
+  transform: translate(-50%, 0);
+}
+
+.ny-peek.is-bottom-center {
+  left: 50%;
+  bottom: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  transform: translate(-50%, 115%);
+}
+.ny-peek.is-bottom-center.is-show {
+  transform: translate(-50%, 0);
+}
+
+.ny-peek__bubble {
+  padding: 0.45rem 0.85rem;
+  border-radius: 14px;
+  background: rgba(18, 12, 14, 0.9);
+  border: 1px solid rgba(235, 198, 92, 0.85);
+  color: #fff6d6;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.38);
+  white-space: nowrap;
+}
+
+.ny-peek__bubble span {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 400;
+  color: #e6c35c;
+}
+
+.ny-peek__girl {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+  animation: nyGirlSmileBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes nyGirlSmileBounce {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@media (max-width: 768px) {
+  .ny-peek__girl svg {
+    width: 60px;
+    height: 64px;
+  }
+  .ny-peek__bubble {
+    font-size: 0.68rem;
+    padding: 0.35rem 0.65rem;
+  }
+}
