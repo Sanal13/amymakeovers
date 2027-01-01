@@ -756,6 +756,14 @@
       const peek = document.getElementById("nyPeek");
       const bubble = document.getElementById("nyPeekBubble");
       if (!peek || !bubble) return;
+
+      // Auto-remove after midnight tonight (2027-01-02 00:00 IST)
+      const expiresAt = new Date("2027-01-02T00:00:00+05:30").getTime();
+      if (Date.now() >= expiresAt) {
+        peek.remove();
+        return;
+      }
+
       const positions = [
         { cls: "is-left", text: "&#10022; Happy New Year 2027!<br /><span>from Amy Makeovers</span>" },
         { cls: "is-right", text: "&#10022; Happy New Year 2027!<br /><span>Wishing You Radiance</span>" },
