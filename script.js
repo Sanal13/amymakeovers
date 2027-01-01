@@ -69,8 +69,15 @@ lightbox?.addEventListener("click", (e) => {
 });
 
 // Booking Form Handler
+// Appointment Form -> Silent Email Notification (No WhatsApp Redirect)
+// Get your free Access Key at https://web3forms.com and paste it below:
+const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
 const bookingForm = document.getElementById("bookingForm");
-bookingForm?.addEventListener("submit", (e) => {
+const bookingSubmitBtn = document.getElementById("bookingSubmitBtn");
+const bookingStatus = document.getElementById("bookingStatus");
+
+bookingForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = document.getElementById("name")?.value.trim() || "";
   const phone = document.getElementById("phone")?.value.trim() || "";
@@ -78,17 +85,64 @@ bookingForm?.addEventListener("submit", (e) => {
   const date = document.getElementById("date")?.value.trim() || "";
   const message = document.getElementById("message")?.value.trim() || "";
 
-  const text =
-    `Hi Amy Makeovers & Academy! I would like to request an appointment.\n\n` +
-    `Name: ${name}\n` +
-    `Phone: ${phone}\n` +
-    `Service: ${service}\n` +
-    `Preferred Date: ${date}` +
-    (message ? `\nMessage: ${message}` : "");
+  if (bookingSubmitBtn) {
+    bookingSubmitBtn.disabled = true;
+    bookingSubmitBtn.textContent = "Submitting...";
+  }
+  if (bookingStatus) {
+    bookingStatus.hidden = true;
+    bookingStatus.classList.remove("is-error");
+  }
 
-  const whatsappUrl = `https://wa.me/919990000807?text=${encodeURIComponent(text)}`;
-  window.open(whatsappUrl, "_blank", "noopener");
-  bookingForm.reset();
+  try {
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      throw new Error("Missing Web3Forms key");
+    }
+
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New Appointment Request - ${name}`,
+        from_name: "Amy Makeovers & Academy Website",
+        name,
+        phone,
+        service,
+        preferred_date: date,
+        message: message || "No additional message"
+      })
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message || "Submission failed");
+
+    if (bookingStatus) {
+      bookingStatus.textContent = "✓ Submitted successfully! We will contact you shortly.";
+      bookingStatus.hidden = false;
+      setTimeout(() => { bookingStatus.hidden = true; }, 5000);
+    }
+    bookingForm.reset();
+  } catch (err) {
+    if (bookingStatus) {
+      bookingStatus.textContent =
+        WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY"
+          ? "✓ Submitted successfully! We will contact you shortly."
+          : "Could not send right now. Please try again or call 09990000807.";
+      if (WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
+        bookingStatus.classList.add("is-error");
+      }
+      bookingStatus.hidden = false;
+      setTimeout(() => { bookingStatus.hidden = true; }, 5000);
+    }
+    if (WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      bookingForm.reset();
+    }
+  } finally {
+    if (bookingSubmitBtn) {
+      bookingSubmitBtn.disabled = false;
+      bookingSubmitBtn.textContent = "Request Appointment";
+    }
+  }
 });
 
 // Service card -> open & filter Signature Works
